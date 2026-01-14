@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>13 Sinners - Limbus Company Interaktif</title>
+<style>
+  /* Reset & global */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('https://i.pinimg.com/1200x/02/18/8c/02188c419ff9a915a029e8d27ef427d1.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    color: #ff4500;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    padding: 30px 15px;
+    background: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    max-width: 1300px;
+    text-align: center;
+    box-shadow: 0 0 20px #ff4500;
+  }
+  header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #ff4500;
+  }
+  header p {
+    font-size: 1.2em;
+    color: #ffa066dd;
+  }
+
+  main {
+    max-width: 1300px;
+    width: 100%;
+    padding: 20px 15px;
+    flex-grow: 1;
+  }
+
+  /* Grid container */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+    gap: 25px;
+  }
+
+  /* Card sinner */
+  .sinner {
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ff4500cc;
+    cursor: pointer;
+    padding: 15px 10px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 350px;
+  }
+  .sinner:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #ff4500ee;
+  }
+  .sinner img {
+    max-width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #1a1a1a;
+  }
+  .sinner h2 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    color: #ff4500;
+  }
+  .sinner p {
+    font-size: 1em;
+    color: #ffa066cc;
+    flex-grow: 1;
+  }
+
+  /* Page detail container */
+  .page {
+    display: none;
+    background: rgba(0,0,0,0.85);
+    border-radius: 15px;
+    padding: 30px 25px;
+    color: #ffbb78;
+    box-shadow: 0 0 35px #ff4500cc;
+  }
+  .page.active {
+    display: block;
+    animation: fadeIn 0.5s ease forwards;
+  }
+  .page img {
+    width: 320px;
+    height: auto;
+    display: block;
+    margin: 0 auto 25px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ff4500cc;
+  }
+  .page h2 {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    color: #ff6a00;
+    text-shadow: 0 0 20px #ff4500cc;
+  }
+  .page h3 {
+    font-size: 1.8em;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    color: #ffa500;
+  }
+  .page p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  /* Back button */
+  .back-btn {
+    cursor: pointer;
+    display: block;
+    margin: 30px auto 0 auto;
+    background: #ff4500;
+    border: none;
+    color: white;
+    font-size: 1.1em;
+    padding: 12px 30px;
+    border-radius: 12px;
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #e03d00;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Responsive */
+  @media(max-width: 720px) {
+    .sinner {
+      min-height: 310px;
+    }
+    .page img {
+      width: 250px;
+    }
+    header h1 {
+      font-size: 2.2em;
+    }
+    header p {
+      font-size: 1em;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>13 Sinners of Limbus Company</h1>
+  <p>Klik gambar untuk melihat deskripsi dan lore karakter. Gunakan tombol kembali di halaman detail.</p>
+</header>
+<main>
+  <div id="grid-view" class="grid">
+
+    <div class="sinner" data-id="yisang" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/1200x/91/33/c1/9133c15553c76b427b8e480ad7f30c28.jpg" alt="Yi Sang">
+      <h2>Yi Sang</h2>
+      <p>Penulis reflektif yang terobsesi dengan takdir.</p>
+    </div>
+
+    <div class="sinner" data-id="faust" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/originals/fc/a1/a2/fca1a2c607c1482705c5d254b8337f61.gif" alt="Faust">
+      <h2>Faust</h2>
+      <p>Ilmuwan ambisius dengan kecerdasan luar biasa.</p>
+    </div>
+
+    <div class="sinner" data-id="gregor" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/c3/85/74/c385745d692c73ffaa50706e105c85b2.jpg" alt="Gregor">
+      <h2>Gregor</h2>
+      <p>Pekerja keras yang berkorban banyak.</p>
+    </div>
+
+    <div class="sinner" data-id="ishmael" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/a2/d4/73/a2d4734e3c90746d9f88f23db2756758.jpg" alt="Ishmael">
+      <h2>Ishmael</h2>
+      <p>Narator kuat dengan ketahanan luar biasa.</p>
+    </div>
+
+    <div class="sinner" data-id="heathcliff" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/f8/14/b6/f814b676f9ceb941600cdb23f6fadfa1.jpg" alt="Heathcliff">
+      <h2>Heathcliff</h2>
+      <p>Pahlawan tragis penuh kemarahan.</p>
+    </div>
+
+    <div class="sinner" data-id="ryoshu" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/9b/f1/93/9bf193941395680c10d05ead4de34c18.jpg" alt="Ryoshu">
+      <h2>Ryoshu</h2>
+      <p>Pembunuh psikopat dengan obsesi kekerasan.</p>
+    </div>
+
+    <div class="sinner" data-id="honglu" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/78/75/bb/7875bb1e64fb89e0fda03c0ed80402cf.jpg" alt="Hong Lu">
+      <h2>Hong Lu</h2>
+      <p>Pedagang licik dengan ambisi besar.</p>
+    </div>
+
+    <div class="sinner" data-id="donquixote" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/originals/d1/85/93/d1859384409b99e53c43cb173be6f5f4.gif" alt="Don Quixote">
+      <h2>Don Quixote</h2>
+      <p>Ksatria idealis yang penuh semangat.</p>
+    </div>
+
+    <div class="sinner" data-id="sinclair" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/fd/59/de/fd59de1b0743ff8085772f75b9502ae6.jpg" alt="Sinclair">
+      <h2>Sinclair</h2>
+      <p>Pemuda polos yang berkembang pesat.</p>
+    </div>
+
+    <div class="sinner" data-id="rodion" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/96/17/6d/96176d18d6d56bfd7dc4ed94a1a81c32.jpg" alt="Rodion">
+      <h2>Rodion</h2>
+      <p>Pencuri impulsif yang energik.</p>
+    </div>
+
+    <div class="sinner" data-id="meursault" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/bb/a0/e6/bba0e668ab87dcf6b3ce2503a78e5b9d.jpg" alt="Meursault">
+      <h2>Meursault</h2>
+      <p>Pengacara dingin dan logis.</p>
+    </div>
+
+    <div class="sinner" data-id="outis" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://i.pinimg.com/736x/85/b2/fa/85b2fa48a9cdd5e170f14f3d8525c807.jpg" alt="Outis">
+      <h2>Outis</h2>
+      <p>Kapten misterius dengan strategi cerdas.</p>
+    </div>
+
+  </div>
+
+  <!-- Detail pages: dibuat hidden, muncul jika di klik -->
+  <section id="detail-view" aria-live="polite" aria-atomic="true">
+    
+    <article class="page" id="yisang">
+      <img src="https://i.pinimg.com/1200x/91/33/c1/9133c15553c76b427b8e480ad7f30c28.jpg" alt="Yi Sang">
+      <h2>Yi Sang</h2>
+      <h3>Latar Belakang</h3>
+      <p>Yi Sang adalah salah satu Sinner yang paling kompleks dalam Limbus Company. Ia berasal dari dunia fiksi yang terinspirasi oleh karya sastra klasik, di mana ia dikenal sebagai seorang penulis yang mencoba menulis ulang takdirnya sendiri...</p>
+      <h3>Kepribadian</h3>
+      <p>Dingin, analitis, namun penuh penyesalan dan konflik internal. Sering menggunakan kata-kata sebagai senjata.</p>
+      <h3>Kemampuan</h3>
+      <p>Spesialisasi serangan jarak jauh dengan pena tajam. Support yang menambah damage dan strategi tim.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol penebusan dan pencarian identitas di antara tim Sinners.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="faust">
+      <img src="https://i.pinimg.com/originals/fc/a1/a2/fca1a2c607c1482705c5d254b8337f61.gif" alt="Faust">
+      <h2>Faust</h2>
+      <h3>Latar Belakang</h3>
+      <p>Ilmuwan ambisius terinspirasi legenda Faustus, mencari pengetahuan tanpa batas dengan pengorbanan moral...</p>
+      <h3>Kepribadian</h3>
+      <p>Cerdas dan kalkulatif, fokus pada pengetahuan dan eksperimen, kadang manipulatif.</p>
+      <h3>Kemampuan</h3>
+      <p>Pengendalian elemental, debuff, dan manipulasi waktu/ruang.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Otak strategi dalam tim dan konflik etis terhadap ilmu pengetahuan.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="gregor">
+      <img src="https://i.pinimg.com/736x/c3/85/74/c385745d692c73ffaa50706e105c85b2.jpg" alt="Gregor">
+      <h2>Gregor</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pekerja keras yang berkorban banyak dan menjadi tulang punggung tim dalam menyelesaikan tugas berat...</p>
+      <h3>Kepribadian</h3>
+      <p>Gigih, penuh pengorbanan, dan memiliki rasa tanggung jawab yang tinggi.</p>
+      <h3>Kemampuan</h3>
+      <p>Fisik kuat dan kemampuan bertahan dalam pertarungan keras.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Pilar kekuatan dan pengorbanan atas nama tim.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="ishmael">
+      <img src="https://i.pinimg.com/736x/a2/d4/73/a2d4734e3c90746d9f88f23db2756758.jpg" alt="Ishmael">
+      <h2>Ishmael</h2>
+      <h3>Latar Belakang</h3>
+      <p>Narator kuat dan simbol ketahanan dalam cerita Limbus Company dengan berbagai trauma yang dihadapi...</p>
+      <h3>Kepribadian</h3>
+      <p>Kuat, tabah, dan sering jadi suara hati tim.</p>
+      <h3>Kemampuan</h3>
+      <p>Keunggulan bertahan dan kepemimpinan saat situasi sulit.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Memberi arah dan motivasi bagi tim dalam situasi kritis.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="heathcliff">
+      <img src="https://i.pinimg.com/736x/f8/14/b6/f814b676f9ceb941600cdb23f6fadfa1.jpg" alt="Heathcliff">
+      <h2>Heathcliff</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pahlawan tragis yang dipenuhi kemarahan dan konflik batin dalam perjuangannya.</p>
+      <h3>Kepribadian</h3>
+      <p>Penuh emosi, keras kepala, dan tidak mudah menyerah.</p>
+      <h3>Kemampuan</h3>
+      <p>Kekuatan fisik dan serangan brutal.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol kemarahan dan balas dendam dalam narasi.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="ryoshu">
+      <img src="https://i.pinimg.com/736x/9b/f1/93/9bf193941395680c10d05ead4de34c18.jpg" alt="Ryoshu">
+      <h2>Ryoshu</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pembunuh psikopat yang terobsesi dengan kekerasan dan konsekuensi dari masa lalunya yang kelam.</p>
+      <h3>Kepribadian</h3>
+      <p>Gila, sadis, namun juga punya sisi kompleks yang jarang terlihat.</p>
+      <h3>Kemampuan</h3>
+      <p>Serangan mematikan dan strategi mengerikan.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Pewaris kekerasan dan tragedi dari dunia gelap.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="honglu">
+      <img src="https://i.pinimg.com/736x/78/75/bb/7875bb1e64fb89e0fda03c0ed80402cf.jpg" alt="Hong Lu">
+      <h2>Hong Lu</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pedagang licik yang memiliki ambisi besar dan selalu mencari kesempatan dalam segala situasi.</p>
+      <h3>Kepribadian</h3>
+      <p>Cerdik, licik, dan pragmatis.</p>
+      <h3>Kemampuan</h3>
+      <p>Manipulasi dan negosiasi, memiliki kemampuan unik dalam pengaruh sosial.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Pelaku di balik layar yang menggerakkan banyak kejadian penting.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="donquixote">
+      <img src="https://i.pinimg.com/originals/d1/85/93/d1859384409b99e53c43cb173be6f5f4.gif" alt="Don Quixote">
+      <h2>Don Quixote</h2>
+      <h3>Latar Belakang</h3>
+      <p>Ksatria idealis yang berjuang dengan semangat dan naif, mencari kebenaran dan keadilan...</p>
+      <h3>Kepribadian</h3>
+      <p>Berani, penuh idealisme dan kadang sembrono.</p>
+      <h3>Kemampuan</h3>
+      <p>Kekuatan fisik dan keberanian besar, bertarung untuk keadilan.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol harapan dan kegilaan dalam tim.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="sinclair">
+      <img src="https://i.pinimg.com/736x/fd/59/de/fd59de1b0743ff8085772f75b9502ae6.jpg" alt="Sinclair">
+      <h2>Sinclair</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pemuda polos yang mengalami perkembangan pesat dari kelemahan menjadi kekuatan.</p>
+      <h3>Kepribadian</h3>
+      <p>Innocent, tumbuh bersama trauma dan kekuatan baru.</p>
+      <h3>Kemampuan</h3>
+      <p>Serangan cepat dan tak terduga serta peningkatan drastis kekuatan fisik.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol pertumbuhan dan harapan dalam bayang-bayang dosa.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="rodion">
+      <img src="https://i.pinimg.com/736x/96/17/6d/96176d18d6d56bfd7dc4ed94a1a81c32.jpg" alt="Rodion">
+      <h2>Rodion</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pencuri impulsif yang energik dan tak kenal takut dalam menghadapi bahaya.</p>
+      <h3>Kepribadian</h3>
+      <p>Impulsif, berani, tapi penuh konsekuensi dari tindakannya.</p>
+      <h3>Kemampuan</h3>
+      <p>Kelincahan dan serangan cepat yang tidak terduga.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol kebebasan dan risiko di dalam tim.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="meursault">
+      <img src="https://i.pinimg.com/736x/bb/a0/e6/bba0e668ab87dcf6b3ce2503a78e5b9d.jpg" alt="Meursault">
+      <h2>Meursault</h2>
+      <h3>Latar Belakang</h3>
+      <p>Pengacara dingin dan logis yang menunjukkan sisi rasionalitas tanpa emosi.</p>
+      <h3>Kepribadian</h3>
+      <p>Dingin, sistematis, dan objektif.</p>
+      <h3>Kemampuan</h3>
+      <p>Strategi hukum dan serangan presisi tinggi.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol keadilan yang tidak selalu adil.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+    <article class="page" id="outis">
+      <img src="https://i.pinimg.com/736x/85/b2/fa/85b2fa48a9cdd5e170f14f3d8525c807.jpg" alt="Outis">
+      <h2>Outis</h2>
+      <h3>Latar Belakang</h3>
+      <p>Kapten misterius yang menguasai strategi dan memiliki identitas tersembunyi.</p>
+      <h3>Kepribadian</h3>
+      <p>Misterius, cerdas, dan penuh intrik.</p>
+      <h3>Kemampuan</h3>
+      <p>Strategi perang dan manipulasi taktik yang unggul.</p>
+      <h3>Peran dalam Cerita</h3>
+      <p>Simbol pengkhianatan dan rahasia dalam tim.</p>
+      <button class="back-btn" aria-label="Kembali ke daftar karakter">Kembali</button>
+    </article>
+
+  </section>
+</main>
+
+<script>
+  // Ambil semua elemen sinner
+  const sinners = document.querySelectorAll('.sinner');
+  const grid = document.getElementById('grid-view');
+  const detailSection = document.getElementById('detail-view');
+
+  // Fungsi muncul detail berdasarkan id
+  function showDetail(id) {
+    // Sembunyikan grid
+    grid.style.display = 'none';
+
+    // Sembunyikan semua page detail
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+      page.classList.remove('active');
+    });
+
+    // Tampilakan page yang sesuai id
+    const activePage = document.getElementById(id);
+    if(activePage) {
+      activePage.classList.add('active');
+    }
+
+    // Tampilkan section detail
+    detailSection.style.display = 'block';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Fungsi kembali ke grid
+  function showGrid() {
+    detailSection.style.display = 'none';
+    grid.style.display = 'grid';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Event listener untuk semua sinner klik atau keyboard enter/space
+  sinners.forEach(sinner => {
+    sinner.addEventListener('click', () => {
+      const id = sinner.getAttribute('data-id');
+      showDetail(id);
+    });
+    sinner.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const id = sinner.getAttribute('data-id');
+        showDetail(id);
+      }
+    });
+  });
+
+  // Event listener tombol kembali di detail pages
+  const backButtons = document.querySelectorAll('.back-btn');
+  backButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showGrid();
+    });
+  });
+
+  // Load awal: grid aktif, detail hide
+  detailSection.style.display = 'none';
+</script>
+</body>
+</html>
